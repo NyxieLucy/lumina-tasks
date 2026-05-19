@@ -5,6 +5,7 @@ use axum::{
     routing::{get, post, put, delete},
     Router,
 };
+// binding the components 
 use tokio::net::TcpListener;
 use tracing_subscriber;
 
@@ -17,22 +18,22 @@ use handlers::*;
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() {
-    // Initialize tracing (logging)
+    // initialize tracing (the strings)
     tracing_subscriber::fmt::init();
 
-    // Load environment variables from .env file
+    // load environment variables from .env file
     dotenv::dotenv().ok();
 
-    // Get database URL from environment
+    // get database URL from environment
     let database_url = std::env::var("DATABASE_URL")
-        .expect("DATABASE_URL must be set in .env file");
+        .expect("the data base url must be in the .env file");
 
-    // Initialize database pool
+    // initialize database pool
     let pool = db::init_db(&database_url)
         .await
         .expect("Failed to initialize database");
 
-    // Build the router with all routes
+    // build the router with all routes
     let cors = CorsLayer::permissive();
     
     let app = Router::new()
@@ -44,14 +45,14 @@ async fn main() {
         .with_state(pool)
         .layer(ServiceBuilder::new().layer(cors));
 
-    // Create TCP listener on localhost:3000
+    // create TCP listener on localhost:3001
     let listener = TcpListener::bind("0.0.0.0:3001")
         .await
         .expect("Failed to bind to port 3001");
 
     println!(" Server running on http://0.0.0.0:3001");
 
-    // Start the server
+    // start the server
     axum::serve(listener, app)
         .await
         .expect("Server error");
