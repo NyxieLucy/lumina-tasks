@@ -2,6 +2,7 @@ use sqlx::postgres::{PgPool, PgPoolOptions};
 use crate::{models::*, error::*};
 use chrono::Utc;
 
+//starts the database  with it's own error handling mechanism, 
 pub async fn init_db(database_url: &str) -> AppResult<PgPool> {
     let pool = PgPoolOptions::new()
         .max_connections(5)
@@ -10,7 +11,7 @@ pub async fn init_db(database_url: &str) -> AppResult<PgPool> {
         .map_err(|e| AppError::DatabaseError(e.to_string()))?;
     Ok(pool)
 }
-
+// the query for the database that's responsible of creating the tasks (connected throw the DATABASE URL in the .env file)
 pub async fn create_task(
     pool: &PgPool,
     req: CreateTaskRequest,
@@ -32,7 +33,7 @@ pub async fn create_task(
     .map_err(|e| AppError::DatabaseError(e.to_string()))?;
     Ok(task)
 }
-
+// this one lists the tasks you have, basically... just a select query, nothing too cool like it's in ur main page
 pub async fn list_tasks(pool: &PgPool) -> AppResult<Vec<Task>> {
     let tasks = sqlx::query_as::<_, Task>(
         "SELECT id, title, categorie, description, progress, achieved, created_at, updated_at
@@ -44,6 +45,7 @@ pub async fn list_tasks(pool: &PgPool) -> AppResult<Vec<Task>> {
     Ok(tasks)
 }
 
+// this one shows a specific task, wehn u click it and stuff
 pub async fn get_task(pool: &PgPool, id: i32) -> AppResult<Task> {
     let task = sqlx::query_as::<_, Task>(
         "SELECT id, title, categorie, description, progress, achieved, created_at, updated_at
@@ -57,7 +59,7 @@ pub async fn get_task(pool: &PgPool, id: i32) -> AppResult<Task> {
 
     Ok(task)
 }
-
+// this query responsible of updating the tasks
 pub async fn update_task(
     pool: &PgPool,
     id: i32,
@@ -88,7 +90,7 @@ pub async fn update_task(
     .map_err(|e| AppError::DatabaseError(e.to_string()))?;
     Ok(task)
 }
-
+// learning sql will surely come in handy
 pub async fn delete_task(pool: &PgPool, id: i32) -> AppResult<()> {
     let result = sqlx::query("DELETE FROM tasks WHERE id = $1")
         .bind(id)
