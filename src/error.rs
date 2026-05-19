@@ -4,6 +4,7 @@ use axum::{
 use serde_json::{self, json};
 use std::fmt::{self};
 
+// setting up the enums for the error handling system
 #[derive(Debug)]
 pub enum AppError {
     DatabaseError(String),
@@ -12,6 +13,7 @@ pub enum AppError {
     InternalError(String),
 }
 
+// yeah each message for it's output for better error handling experience in case of mistakes
 impl fmt::Display for AppError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -22,6 +24,7 @@ impl fmt::Display for AppError {
         }
     }
 }
+// error wiring
 impl std::error::Error for AppError {}
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
