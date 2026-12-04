@@ -32,7 +32,7 @@ lumina-tasks is a full-featured task management backend that demonstrates profes
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/NyxLucy/lumina-tasks.git
+git clone https://github.com/NyxieLucy/lumina-tasks.git
 cd lumina-tasks
 ```
 
